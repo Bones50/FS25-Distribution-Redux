@@ -5636,6 +5636,18 @@ local function collectStrawSlots(slots)
             -- hand, so they still register as a demand slot. When a real rate IS known (cows/pigs/horses,
             -- via the spec or the animal curve) keep the normal buffer-hours cap.
             local defNeed = (rate > 0) and (rate * S.global.bufferHours - current) or free
+            -- Pumps N' Hoses can store separated manure as bedding. Count it only
+            -- toward the default bedding buffer, never the robot's STRAW ingredient.
+            -- Explicit straw targets and barns without a known rate keep their policy.
+            if rate > 0 and defNeed > ALLOC_EPS then
+                local separated = g_fillTypeManager:getFillTypeIndexByName("SEPARATED_MANURE")
+                if separated ~= nil and separated ~= FillType.UNKNOWN and p:getHusbandryIsFillTypeSupported(separated) then
+                    local held = p:getHusbandryFillLevel(separated)
+                    if type(held) == "number" and held > 0 then
+                        defNeed = math.max(0, defNeed - held)
+                    end
+                end
+            end
             -- fill target (bedding straw): demand toward the set level instead. Skipped on robot barns,
             -- where STRAW is a robot feed bunker fed separately (its target lives on that bunker).
             if SmartDistribution.feedingRobotOf(p) == nil then
