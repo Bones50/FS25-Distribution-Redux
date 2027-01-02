@@ -2,7 +2,7 @@
 Replaces Farming Simulator 25's standard distribution system with a smarter, demand-driven logistics network.
 Distribution Redux automatically moves resources between productions, animal husbandries, silos, and storages based on actual demand. It prioritises the nearest available source, supports automatic feed, straw, and water distribution, and gives you full control over how each output is handled!
 
-If you need help, join the discord: https://discord.gg/nK5Q7KCbY
+If you need help, join the discord: https://discord.gg/fRVwxCPCrA
 If you want to support my work buy me a coffee: https://ko-fi.com/bones13123
 
 <h2><b>TO USE THE CURRENT GITHUB RELEASED VERSION</b></h2>
